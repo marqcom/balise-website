@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Balise · Une appli de bureau pour coder avec l'IA, organisée par projets</title>
+  <meta name="description" content="Balise est une appli de bureau gratuite et open source pour coder avec l'IA de ton choix (DeepSeek, Claude, Ollama, Kimi, GLM, OpenRouter, Codex, Gemini CLI…). Elle retrouve tes projets éparpillés sur ton PC, les range, et donne à chacun sa page, ses tâches, ses notes et ses conversations." />
+  <meta property="og:title" content="Balise · Une appli de bureau pour coder avec l'IA, organisée par projets" />
+  <meta property="og:description" content="Retrouve tous tes projets IA au même endroit. Gratuit et open source." />
+  <meta property="og:image" content="assets/screens/home.png" />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Balise">
+        <img src="assets/logo.svg" alt="" width="30" height="30" />
+        <span>Balise</span>
+      </a>
+      <nav class="nav__links" aria-label="Menu">
+        <a href="#manifeste" data-i18n="nav.why">Pourquoi</a>
+        <a href="#rangement" data-i18n="nav.sort">Rangement</a>
+        <a href="#apercu" data-i18n="nav.tour">Visite</a>
+        <a href="#fonctions" data-i18n="nav.features">Fonctions</a>
+        <a href="#installer" data-i18n="nav.install">Installer</a>
+      </nav>
+      <div class="nav__right">
+        <div class="lang" role="group" aria-label="Langue / Language">
+          <button class="lang__btn" data-lang="fr" aria-label="Français" title="Français">
+            <svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg>
+          </button>
+          <button class="lang__btn" data-lang="en" aria-label="English" title="English">
+            <svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>
+          </button>
+        </div>
+        <a class="btn btn--ghost btn--sm gh-link" href="https://github.com/marqcom/Balise" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+          <span class="gh-stars" id="ghStars" hidden></span>
+        </a>
+        <a class="btn btn--primary btn--sm nav__cta" href="#installer" data-i18n="nav.download">Télécharger</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title reveal" data-i18n="hero.t1">Tous tes projets IA,<br />enfin au même endroit.</h1>
+        <p class="hero__lead reveal" data-i18n="hero.lead">Je code avec l'IA tous les jours. Au bout de quelques mois, j'avais des projets éparpillés partout sur mon PC et des conversations que je ne retrouvais plus. Alors j'ai fait Balise : une appli de bureau qui retrouve tes projets, les range, et te laisse bosser dessus avec l'IA de ton choix.</p>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--primary btn--lg" href="https://github.com/marqcom/Balise/releases/latest" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+            <span data-i18n="hero.cta">Télécharger sur GitHub</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#apercu">
+            <span data-i18n="hero.cta2">Voir l'interface</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <p class="hero__meta reveal">
+          <span data-i18n="hero.meta">Gratuit, open source</span>
+          <span class="dot"></span>
+          <span>Windows · macOS · Linux</span>
+          <span class="dot"></span>
+          <span id="heroVersion">v4.2.1</span>
+        </p>
+        <p class="hero__works reveal"><span data-i18n="hero.works">Marche avec</span> DeepSeek · Claude · Ollama · Kimi · GLM · OpenRouter · Codex · Gemini CLI · Mistral Vibe</p>
+      </div>
+
+      <div class="container hero__shot-wrap">
+        <div class="hero__shot">
+          <img src="assets/screens/home.png" alt="Accueil de Balise : projets rangés par espaces, tâches de la semaine, machines" data-i18n-alt="alt.home" width="1600" height="1000" class="shot zoomable" />
+        </div>
+        <p class="shot-note" data-i18n="hero.note">L'accueil de Balise. Les projets sont fictifs, c'est pour la démo.</p>
+      </div>
+    </section>
+
+    <!-- MANIFESTE -->
+    <section class="section" id="manifeste">
+      <div class="container">
+        <div class="note reveal">
+          <h2 class="h2" data-i18n="man.title">Pourquoi j'ai fait ça</h2>
+          <div class="note__body">
+            <p data-i18n="man.p1">En ce moment, tous les outils d'IA parlent d'agents, d'automatisations, de workflows. C'est cool, je m'en sers aussi. Mais quand je regarde ce que je fais vraiment de mes journées, c'est avancer sur des projets : un site pour un client, une API, un cours, une chaîne YouTube.</p>
+            <p data-i18n="man.p2">Et c'est justement ce qui manquait. Le terminal ne sait pas ce qu'est un projet. Les conversations s'empilent, les dossiers traînent sur le Bureau, et il faut tout réexpliquer à chaque fois.</p>
+            <p data-i18n="man.p3">Du coup Balise part du projet. Le reste (le chat, les tâches, les agents, les automatisations) vient se ranger autour.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANGEMENT -->
+    <section class="section" id="rangement">
+      <div class="container split">
+        <div class="split__text">
+          <h2 class="h2 reveal" data-i18n="sort.title">Il retrouve tes projets, même ceux que t'avais oubliés</h2>
+          <p class="lead reveal" data-i18n="sort.lead">Un dossier sur le Bureau, un autre dans Téléchargements, un vieux test sur D:\. Si l'IA a bossé quelque part, Balise le voit et te propose de le ranger.</p>
+          <ul class="steps">
+            <li class="reveal">
+              <span class="steps__n">1</span>
+              <div><h3 data-i18n="sort.s1t">Au premier lancement</h3><p data-i18n="sort.s1">Il retrouve les dossiers de tes sessions passées et te propose de les importer. Tu choisis lesquels, rien à configurer.</p></div>
+            </li>
+            <li class="reveal">
+              <span class="steps__n">2</span>
+              <div><h3 data-i18n="sort.s2t">Ensuite, une boîte de réception</h3><p data-i18n="sort.s2">Les nouveaux dossiers où l'IA a travaillé y atterrissent. Tu en fais un projet, tu le rattaches à un autre, ou tu l'ignores.</p></div>
+            </li>
+            <li class="reveal">
+              <span class="steps__n">3</span>
+              <div><h3 data-i18n="sort.s3t">Et si t'as la flemme de trier</h3><p data-i18n="sort.s3">L'IA regarde tes espaces, projets et notes, te propose un rangement, attend ton OK, puis l'applique. Elle ne touche jamais à tes fichiers, elle range juste l'organisation dans Balise.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sorter reveal" id="sorter">
+          <div class="sorter__head">
+            <span class="sorter__title" id="sorterTitle" data-i18n="sort.before">Ton disque, aujourd'hui</span>
+            <button class="sorter__btn" id="sorterBtn" type="button">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+              <span data-i18n="sort.btn">Ranger avec Balise</span>
+            </button>
+          </div>
+          <div class="sorter__stage" id="sorterStage">
+            <div class="col" style="--x:3%"><span class="col__dot" style="--c:#3b82f6"></span><span data-i18n="sort.c1">Clients</span></div>
+            <div class="col" style="--x:35.5%"><span class="col__dot" style="--c:#22c55e"></span><span data-i18n="sort.c2">Perso</span></div>
+            <div class="col" style="--x:68%"><span class="col__dot" style="--c:#a855f7"></span><span data-i18n="sort.c3">Apprentissage</span></div>
+
+            <div class="chip" style="--sx:6%;--sy:12%;--sr:-6deg;--ox:3%;--oy:19%;--c:#f97316"><b data-i18n="sort.p1">Site boulangerie</b><small>Desktop\site-v2-final</small></div>
+            <div class="chip" style="--sx:56%;--sy:6%;--sr:5deg;--ox:3%;--oy:39%;--c:#3b82f6"><b data-i18n="sort.p2">API app mobile</b><small>D:\dev\api-test</small></div>
+            <div class="chip" style="--sx:30%;--sy:40%;--sr:-3deg;--ox:3%;--oy:59%;--c:#ec4899"><b data-i18n="sort.p3">Photos mariage</b><small>OneDrive\tri-photos</small></div>
+            <div class="chip" style="--sx:64%;--sy:52%;--sr:7deg;--ox:35.5%;--oy:19%;--c:#22c55e"><b data-i18n="sort.p4">Serveur maison</b><small>~/homelab</small></div>
+            <div class="chip" style="--sx:2%;--sy:66%;--sr:4deg;--ox:35.5%;--oy:39%;--c:#ef4444"><b data-i18n="sort.p5">Chaîne YouTube</b><small>Downloads\scripts-yt</small></div>
+            <div class="chip" style="--sx:40%;--sy:78%;--sr:-8deg;--ox:68%;--oy:19%;--c:#a855f7"><b data-i18n="sort.p6">Cours Rust</b><small>Documents\cours\rust</small></div>
+            <div class="chip chip--junk" style="--sx:20%;--sy:24%;--sr:10deg;--ox:68%;--oy:72%;--c:#6b7280"><b data-i18n="sort.p7">nouveau dossier (3)</b><small data-i18n="sort.p7s">Ignoré</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISITE -->
+    <section class="section" id="apercu">
+      <div class="container">
+        <h2 class="h2 h2--center reveal" data-i18n="tour.title">À quoi ça ressemble</h2>
+        <p class="lead lead--center reveal" data-i18n="tour.lead">Chaque projet a sa page, ses tâches, son planning, ses notes, ses fichiers et ses conversations. Quand tu lances une session, l'IA reçoit le contexte du projet, tu n'as plus à tout lui réexpliquer.</p>
+
+        <div class="tabs reveal" role="tablist" id="tourTabs">
+          <button role="tab" class="tab is-active" data-shot="home" data-i18n="tour.home">Accueil</button>
+          <button role="tab" class="tab" data-shot="overview" data-i18n="tour.overview">Page projet</button>
+          <button role="tab" class="tab" data-shot="tasks" data-i18n="tour.tasks">Tâches</button>
+          <button role="tab" class="tab" data-shot="timeline" data-i18n="tour.timeline">Planning</button>
+          <button role="tab" class="tab" data-shot="chat" data-i18n="tour.chat">Chat</button>
+          <button role="tab" class="tab" data-shot="preview" data-i18n="tour.preview">Aperçu</button>
+          <button role="tab" class="tab" data-shot="light" data-i18n="tour.light">Thème clair</button>
+        </div>
+
+        <div class="tour reveal">
+          <div class="tour__frame">
+            <img id="tourImg" src="assets/screens/home.png" alt="" width="1600" height="1000" class="zoomable" />
+          </div>
+          <p class="tour__caption" id="tourCaption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONCTIONS (bento) -->
+    <section class="section" id="fonctions">
+      <div class="container">
+        <h2 class="h2 h2--center reveal" data-i18n="feat.title">Ce qu'il y a dedans</h2>
+
+        <div class="bento">
+          <article class="card card--wide reveal">
+            <div class="card__text">
+              <h3 data-i18n="feat.f1t">Une page par projet</h3>
+              <p data-i18n="feat.f1">Dossier, état Git, machines, activité, sous-projets en cartes avec leur avancement, notes en grand. Le tableau de bord d'un seul projet.</p>
+            </div>
+            <img src="assets/screens/overview.png" alt="" class="card__shot zoomable" loading="lazy" />
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/></svg></div>
+            <h3 data-i18n="feat.f2t">Des tâches partagées avec l'IA</h3>
+            <p data-i18n="feat.f2">Un Kanban par projet que l'IA lit et met à jour elle-même. Échéances, planning, et « confier à l'IA » en un clic.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></div>
+            <h3 data-i18n="feat.f3t">Un panneau d'aperçu</h3>
+            <p data-i18n="feat.f3">Schémas, maquettes, pages web, images et documents s'affichent dans un panneau d'aperçu, à côté de la conversation.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></div>
+            <h3 data-i18n="feat.f4t">Une vue chat avec un bouton Annuler</h3>
+            <p data-i18n="feat.f4">Code coloré, schémas, autorisation action par action, et chaque réponse liste ses fichiers modifiés avec un bouton Annuler.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg></div>
+            <h3 data-i18n="feat.f5t">Des notes tenues à jour</h3>
+            <p data-i18n="feat.f5">Avec un coffre Obsidian, chaque projet a sa fiche que l'IA tient à jour. Les liens [[…]] deviennent des étiquettes cliquables.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></div>
+            <h3 data-i18n="feat.f6t">Sauvegarde en un .zip</h3>
+            <p data-i18n="feat.f6">Projets, conversations, notes et organisation dans une seule sauvegarde. Elle se restaure sur Windows, macOS ou Linux, chemins réécrits.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 4H5v4M15 4h4v4M9 20H5v-4M15 20h4v-4M9 12h6"/></svg></div>
+            <h3 data-i18n="feat.f7t">Les outils officiels, pas une copie</h3>
+            <p data-i18n="feat.f7">Balise ne réinvente pas l'assistant : il lance les vrais outils en ligne de commande, sur ta machine, avec tes réglages. Si tu préfères le terminal, c'est une option dans les réglages.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+            <h3 data-i18n="feat.f8t">Fichiers et Git</h3>
+            <p data-i18n="feat.f8">Explorateur avec badges Git et diffs. Glisse un fichier dans la session pour en donner le chemin à l'IA.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+            <h3 data-i18n="feat.f9t">Une connexion par agent</h3>
+            <p data-i18n="feat.f9">Chaque agent peut avoir sa propre connexion : un modèle puissant pour le code, un modèle local pour le reste. Les clés restent dans le coffre du système.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPATIBILITÉ -->
+    <section class="section section--tight" id="compat">
+      <div class="container">
+        <h2 class="h2 h2--center reveal" data-i18n="comp.title">Avec l'IA que tu veux</h2>
+        <p class="lead lead--center reveal" data-i18n="comp.lead">Tu branches ce que tu as déjà : un abonnement, une clé API, un modèle qui tourne en local. Tu peux même en mettre un différent par agent.</p>
+
+        <div class="compat reveal">
+          <div class="compat__group">
+            <h3 data-i18n="comp.g1">Toutes les fonctions</h3>
+            <p data-i18n="comp.g1s">Vue chat, aperçu, tâches partagées, automatisations, rangement auto.</p>
+            <ul class="logos">
+              <li><span class="mono">Ds</span>DeepSeek</li>
+              <li><span class="mono">K</span>Kimi (Moonshot)</li>
+              <li><span class="mono">Z</span>GLM (Z.ai)</li>
+              <li><span class="mono">C</span><span data-i18n="comp.claude">Claude (abonnement ou clé API)</span></li>
+              <li><span class="mono">OR</span><span data-i18n="comp.openrouter">OpenRouter et ses centaines de modèles</span></li>
+              <li><span class="mono">Ol</span><span data-i18n="comp.ollama">Ollama, en local et gratuit</span></li>
+              <li class="logos__wide"><span class="mono">API</span><span data-i18n="comp.compat">Toute autre API compatible : tu donnes l'adresse, la clé et le modèle</span></li>
+            </ul>
+          </div>
+          <div class="compat__group">
+            <h3 data-i18n="comp.g2">En mode terminal</h3>
+            <p data-i18n="comp.g2s">Ils s'ouvrent directement dans le projet. Pas de vue chat, d'automatisations ni d'import de l'historique avec eux, pour l'instant.</p>
+            <ul class="logos">
+              <li><span class="mono">&gt;_</span>Codex (OpenAI)</li>
+              <li><span class="mono">&gt;_</span>Gemini CLI (Google)</li>
+              <li><span class="mono">&gt;_</span>Mistral Vibe</li>
+              <li><span class="mono">&gt;_</span>OpenCode</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENTS AU SERVICE DES PROJETS -->
+    <section class="section">
+      <div class="container split split--rev">
+        <div class="stack reveal">
+          <img src="assets/screens/automations.png" alt="" class="stack__a zoomable" loading="lazy" data-i18n-alt="alt.auto" />
+          <img src="assets/screens/agents.png" alt="" class="stack__b zoomable" loading="lazy" data-i18n-alt="alt.agents" />
+        </div>
+        <div class="split__text">
+          <h2 class="h2 reveal" data-i18n="ag.title">Il y a aussi des agents et des automatisations</h2>
+          <p class="lead reveal" data-i18n="ag.lead">Je ne suis pas contre, hein. Simplement, ici, ils bossent pour un projet précis au lieu de tourner dans leur coin.</p>
+          <ul class="checks reveal">
+            <li data-i18n="ag.l1">Des agents réutilisables : rôle, modèle, outils et première consigne, lancés en un clic.</li>
+            <li data-i18n="ag.l2">Des automatisations décrites en langage courant : rapport quotidien, surveillance, rangement. L'IA les prépare pour toi.</li>
+            <li data-i18n="ag.l3">Trois niveaux de permission et un historique de chaque exécution.</li>
+            <li data-i18n="ag.l4">Balise reste dans la barre des tâches pendant qu'elles tournent.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIDENTIALITÉ -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="privacy reveal">
+          <h2 class="h2 h2--center" data-i18n="priv.title">Tout reste sur ta machine</h2>
+          <div class="privacy__grid">
+            <div><b data-i18n="priv.p1t">Zéro télémétrie</b><span data-i18n="priv.p1">Pas de compte, pas de serveur intermédiaire.</span></div>
+            <div><b data-i18n="priv.p2t">Clés au coffre</b><span data-i18n="priv.p2">Stockées dans le trousseau du système, jamais en clair.</span></div>
+            <div><b data-i18n="priv.p3t">Corbeille d'abord</b><span data-i18n="priv.p3">Les suppressions passent toujours par la corbeille.</span></div>
+            <div><b data-i18n="priv.p4t">Open source</b><span data-i18n="priv.p4">Licence GPL-3.0. Le code est lisible par tous.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALLER -->
+    <section class="section" id="installer">
+      <div class="container">
+        <h2 class="h2 h2--center reveal" data-i18n="inst.title">L'installer</h2>
+        <p class="lead lead--center reveal" data-i18n="inst.lead">Colle cette ligne dans ton terminal, c'est tout. Les mises à jour se font toutes seules ensuite.</p>
+
+        <div class="install reveal">
+          <div class="install__tabs" role="tablist" id="osTabs">
+            <button class="ostab is-active" data-os="win">Windows</button>
+            <button class="ostab" data-os="mac">macOS</button>
+            <button class="ostab" data-os="linux">Linux</button>
+          </div>
+          <div class="term">
+            <div class="term__bar"><span></span><span></span><span></span><em id="termLabel">PowerShell</em></div>
+            <div class="term__body">
+              <code id="cmd"><span class="term__prompt">&gt;</span> <span id="cmdText"></span></code>
+              <button class="copy" id="copyBtn" type="button">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+                <span data-i18n="inst.copy">Copier</span>
+              </button>
+            </div>
+          </div>
+          <p class="install__note" id="osNote"></p>
+          <div class="install__alt">
+            <a class="btn btn--primary" href="https://github.com/marqcom/Balise/releases/latest" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+              <span data-i18n="inst.rel">Toutes les versions sur GitHub</span>
+            </a>
+          </div>
+          <p class="install__engine" data-i18n="inst.engine">Petit détail technique : pour les connexions de la colonne « toutes les fonctions », Balise fait tourner les sessions avec la ligne de commande Claude Code, quel que soit le modèle derrière. Si elle n'est pas encore sur ta machine, <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">elle s'installe en une commande</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section">
+      <div class="container">
+        <div class="final reveal">
+          <img src="assets/logo.svg" alt="" width="72" height="72" class="final__logo" />
+          <h2 class="h2 h2--center" data-i18n="final.title">Si ça te parle, essaie-le</h2>
+          <p class="lead lead--center" data-i18n="final.lead">C'est gratuit et le code est sur GitHub. Si tu trouves un bug ou qu'il te manque un truc, ouvre une issue, je lis tout.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="https://github.com/marqcom/Balise/releases/latest" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+              <span data-i18n="final.cta">Télécharger Balise</span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/marqcom/Balise" target="_blank" rel="noopener">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9Z"/></svg>
+              <span data-i18n="final.star">Laisser une étoile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="brand brand--sm"><img src="assets/logo.svg" alt="" width="22" height="22" /><span>Balise</span></div>
+      <p data-i18n="foot.text">Logiciel libre sous licence GPL-3.0. Les noms des modèles et des outils cités appartiennent à leurs propriétaires respectifs. Balise est un projet indépendant, sans lien avec eux.</p>
+      <a href="https://github.com/marqcom/Balise" target="_blank" rel="noopener">github.com/marqcom/Balise</a>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" aria-label="Fermer">×</button>
+    <img alt="" id="lightboxImg" />
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

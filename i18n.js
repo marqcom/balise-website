@@ -1,0 +1,172 @@
+/* Traductions. Le français est lu directement dans le HTML (source),
+   l'anglais vit ici. Les textes dynamiques ont leurs deux versions. */
+window.I18N = {
+  en: {
+    "nav.why": "Why",
+    "nav.sort": "Sorting",
+    "nav.tour": "Tour",
+    "nav.features": "Features",
+    "nav.install": "Install",
+    "nav.download": "Download",
+
+    "hero.t1": "All your AI projects,<br />finally in one place.",
+    "hero.lead": "I code with AI every day. After a few months I had projects scattered all over my PC and conversations I could never find again. So I made Balise: a desktop app that finds your projects, sorts them, and lets you work on them with the AI of your choice.",
+    "hero.cta": "Download on GitHub",
+    "hero.cta2": "See the interface",
+    "hero.meta": "Free, open source",
+    "hero.works": "Works with",
+    "hero.note": "The Balise home screen. The projects are made up for the demo.",
+
+    "man.title": "Why I made it",
+    "man.p1": "Right now every AI tool is talking about agents, automations, workflows. That's cool, I use them too. But when I look at what I actually do all day, it's moving projects forward: a website for a client, an API, a course, a YouTube channel.",
+    "man.p2": "And that's exactly what was missing. The terminal has no idea what a project is. Conversations pile up, folders sit on the Desktop, and you have to explain everything again every time.",
+    "man.p3": "So Balise starts from the project. Everything else (chat, tasks, agents, automations) fits around it.",
+
+    "sort.title": "It finds your projects, even the ones you forgot about",
+    "sort.lead": "A folder on the Desktop, another in Downloads, an old test on D:\\. If the AI worked somewhere, Balise sees it and offers to sort it.",
+    "sort.s1t": "On first launch",
+    "sort.s1": "It finds the folders from your past sessions and offers to import them. You pick which ones, nothing to configure.",
+    "sort.s2t": "Then, an inbox",
+    "sort.s2": "New folders where the AI worked land there. Turn one into a project, attach it to another, or ignore it.",
+    "sort.s3t": "And if you can't be bothered to sort",
+    "sort.s3": "The AI looks at your spaces, projects and notes, suggests a layout, waits for your OK, then applies it. It never touches your files, it only tidies the organization inside Balise.",
+    "sort.before": "Your drive, today",
+    "sort.after": "Your drive, with Balise",
+    "sort.btn": "Sort with Balise",
+    "sort.reset": "Mess it up again",
+    "sort.c1": "Clients",
+    "sort.c2": "Personal",
+    "sort.c3": "Learning",
+    "sort.p1": "Bakery website",
+    "sort.p2": "Mobile app API",
+    "sort.p3": "Wedding photos",
+    "sort.p4": "Home server",
+    "sort.p5": "YouTube channel",
+    "sort.p6": "Rust course",
+    "sort.p7": "new folder (3)",
+    "sort.p7s": "Ignored",
+
+    "tour.title": "What it looks like",
+    "tour.lead": "Every project has its page, tasks, timeline, notes, files and conversations. When you start a session, the AI gets the project's context, so you don't have to explain everything again.",
+    "tour.home": "Home",
+    "tour.overview": "Project page",
+    "tour.tasks": "Tasks",
+    "tour.timeline": "Timeline",
+    "tour.chat": "Chat",
+    "tour.preview": "Preview",
+    "tour.light": "Light theme",
+
+    "feat.title": "What's inside",
+    "feat.f1t": "One page per project",
+    "feat.f1": "Folder, Git status, machines, activity, sub-projects as cards with their progress, notes in large readable text. A dashboard for a single project.",
+    "feat.f2t": "Tasks shared with the AI",
+    "feat.f2": "A Kanban board per project that the AI reads and updates itself. Due dates, timeline, and \"give to AI\" in one click.",
+    "feat.f3t": "A preview panel",
+    "feat.f3": "Diagrams, mock-ups, web pages, images and documents appear in a preview panel, right next to the conversation.",
+    "feat.f4t": "A chat view with an Undo button",
+    "feat.f4": "Highlighted code, diagrams, allow each action, and every reply lists its changed files with an Undo button.",
+    "feat.f5t": "Notes kept up to date",
+    "feat.f5": "With an Obsidian vault, every project gets a note the AI keeps up to date. [[…]] links become clickable tags.",
+    "feat.f6t": "Backup in one .zip",
+    "feat.f6": "Projects, conversations, notes and organization in a single backup. Restore it on Windows, macOS or Linux, paths rewritten.",
+    "feat.f7t": "The official tools, not a copy",
+    "feat.f7": "Balise doesn't reinvent the assistant: it launches the real command-line tools, on your machine, with your settings. Prefer the terminal? It's an option in the settings.",
+    "feat.f8t": "Files and Git",
+    "feat.f8": "File explorer with Git badges and diffs. Drag a file into the session to give its path to the AI.",
+    "feat.f9t": "One connection per agent",
+    "feat.f9": "Each agent can have its own connection: a strong model for code, a local model for the rest. Keys stay in the system keychain.",
+
+    "comp.title": "With the AI you want",
+    "comp.lead": "Plug in what you already have: a subscription, an API key, a model running locally. You can even use a different one per agent.",
+    "comp.g1": "Every feature",
+    "comp.g1s": "Chat view, preview, shared tasks, automations, auto-organize.",
+    "comp.claude": "Claude (subscription or API key)",
+    "comp.openrouter": "OpenRouter and its hundreds of models",
+    "comp.ollama": "Ollama, local and free",
+    "comp.compat": "Any other compatible API: you give the address, the key and the model",
+    "comp.g2": "Terminal mode",
+    "comp.g2s": "They open right inside the project. No chat view, automations or history import with them, for now.",
+
+    "ag.title": "There are agents and automations too",
+    "ag.lead": "I'm not against them. It's just that here, they work for a specific project instead of running off on their own.",
+    "ag.l1": "Reusable agents: role, model, tools and first instruction, launched in one click.",
+    "ag.l2": "Automations described in plain words: daily report, monitoring, tidy-up. The AI drafts them for you.",
+    "ag.l3": "Three permission levels and a history of every run.",
+    "ag.l4": "Balise stays in the tray while they run.",
+
+    "priv.title": "Everything stays on your machine",
+    "priv.p1t": "Zero telemetry",
+    "priv.p1": "No account, no middleman server.",
+    "priv.p2t": "Keys in the keychain",
+    "priv.p2": "Stored in the system keychain, never in plain text.",
+    "priv.p3t": "Trash first",
+    "priv.p3": "Deletions always go to the Trash.",
+    "priv.p4t": "Open source",
+    "priv.p4": "GPL-3.0 license. Anyone can read the code.",
+
+    "inst.title": "Install it",
+    "inst.lead": "Paste this line in your terminal, that's it. Updates happen on their own after that.",
+    "inst.engine": "Small technical detail: for the connections in the \"every feature\" column, Balise runs sessions through the Claude Code command line, whatever model is behind it. If it's not on your machine yet, <a href=\"https://docs.anthropic.com/en/docs/claude-code\" target=\"_blank\" rel=\"noopener\">it installs with one command</a>.",
+    "inst.copy": "Copy",
+    "inst.copied": "Copied",
+    "inst.rel": "All releases on GitHub",
+
+    "final.title": "If this speaks to you, give it a try",
+    "final.lead": "It's free and the code is on GitHub. If you find a bug or something's missing, open an issue, I read everything.",
+    "final.cta": "Download Balise",
+    "final.star": "Leave a star",
+
+    "foot.text": "Free software under the GPL-3.0 license. The model and tool names mentioned belong to their respective owners. Balise is an independent project, not affiliated with any of them.",
+
+    "alt.home": "Balise home: projects grouped in spaces, this week's tasks, machines",
+    "alt.auto": "Automations page with scheduled AI tasks",
+    "alt.agents": "Reusable AI agents"
+  },
+
+  dynamic: {
+    fr: {
+      sortBefore: "Ton disque, aujourd'hui",
+      sortAfter: "Ton disque, avec Balise",
+      sortBtn: "Ranger avec Balise",
+      sortReset: "Remettre le désordre",
+      copy: "Copier",
+      copied: "Copié",
+      captions: {
+        home: "L'accueil : tes projets rangés par espaces, les sessions à reprendre et les tâches de la semaine.",
+        overview: "La page projet : notes, sous-projets, état Git et activité d'un coup d'œil.",
+        tasks: "Le tableau de tâches : toi et l'IA partagez le même Kanban.",
+        timeline: "Le planning : glisse les barres pour replanifier, jalons et échéance.",
+        chat: "La vue chat : réponses lisibles, schémas, fichiers modifiés annulables en un clic.",
+        preview: "Le panneau d'aperçu : l'IA dessine schémas, maquettes et pages à côté du projet.",
+        light: "Thèmes clair et sombre, ta couleur d'accent et ton logo."
+      },
+      os: {
+        win: "Windows 10/11. Installe la dernière version, sans avertissement SmartScreen ni droits administrateur.",
+        mac: "macOS 11+, Intel et Apple Silicon. Installe la dernière version, sans avertissement de sécurité.",
+        linux: "Toutes distributions x86_64. AppImage qui se met à jour seule, sans sudo. Paquets .deb et .rpm aussi disponibles."
+      }
+    },
+    en: {
+      sortBefore: "Your drive, today",
+      sortAfter: "Your drive, with Balise",
+      sortBtn: "Sort with Balise",
+      sortReset: "Mess it up again",
+      copy: "Copy",
+      copied: "Copied",
+      captions: {
+        home: "Home: your projects grouped in spaces, sessions to resume and this week's tasks.",
+        overview: "Project page: notes, sub-projects, Git and activity at a glance.",
+        tasks: "Task board: you and the AI share the same Kanban.",
+        timeline: "Timeline: drag bars to reschedule, milestones and due date.",
+        chat: "Chat view: readable answers, diagrams, changed files you can undo in one click.",
+        preview: "Preview panel: the AI draws diagrams, mock-ups and pages next to your project.",
+        light: "Light and dark themes, your own accent color and logo."
+      },
+      os: {
+        win: "Windows 10/11. Installs the latest version with no SmartScreen warning and no admin rights.",
+        mac: "macOS 11+, Intel and Apple Silicon. Installs the latest version with no security warning.",
+        linux: "Any x86_64 distribution. Self-updating AppImage, no sudo. .deb and .rpm packages also available."
+      }
+    }
+  }
+};
